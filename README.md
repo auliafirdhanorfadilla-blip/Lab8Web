@@ -204,7 +204,9 @@ header('location: index.php');
 ?>
 ```
 
+<div align="center">
 ## Kesimpulan
+</div>
 Dari praktikum ini saya belajar:
 1. **Database**: Bagaimana membuat database, tabel, dan relasi field di MySQL melalui phpMyAdmin.
 2. **Koneksi**: PHP tidak bisa langsung membaca database. Harus disambungkan dulu lewat mysqli_connect() di file koneksi.php.
