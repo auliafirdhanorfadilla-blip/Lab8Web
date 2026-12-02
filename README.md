@@ -35,6 +35,8 @@ Lab8Web/
 ├── hapus.php          # Proses hapus barang, tanpa tampilan (DELETE)
 ├── style.css          # Semua tampilan / CSS terpusat di sini
 └── README.md          # Penjelasan proyek ini
+```
+
 ## Cara Menjalankan
 
 1. Jalankan **XAMPP Control Panel**, Start `Apache` dan `MySQL`.
