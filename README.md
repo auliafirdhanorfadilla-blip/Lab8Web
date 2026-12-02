@@ -74,8 +74,9 @@ CREATE TABLE data_barang (
   harga_jual decimal(10,0),
   stok int(4)
 );
+```
 
-**Penjelasan Struktur Tabel**
+### Penjelasan Struktur Tabel
 - id_Barang — ID unik tiap barang. Terisi otomatis (1, 2, 3...). Dipakai untuk Ubah & Hapus.
 - Kategori — Kelompok barang. Contoh: Elektronik, Komputer, Handphone.
 - Nama — Nama barang. Contoh: HP Samsung Android.
@@ -83,5 +84,13 @@ CREATE TABLE data_barang (
 - Harga_Beli — Harga modal dari supplier. Contoh: 2.000.000.
 - Harga_Jual — Harga jual ke pembeli. Contoh: 2.400.000. Harus lebih besar dari harga beli agar untung.stok — Jumlah barang yang tersedia. Contoh: 5.
 
+## Langkah 3: Menambahkan Data Awal (INSERT)
+Data awal dimasukkan langsung lewat SQL agar saat membuka index.php sudah ada datanya.
 
-
+```sql
+INSERT INTO data_barang (kategori, nama, gambar, harga_beli, harga_jual, stok)
+VALUES
+('Elektronik', 'HP Samsung Android', 'hp_samsung.jpg', 2000000, 2400000, 5),
+('Elektronik', 'HP Xiaomi Android', 'hp_xiaomi.jpg', 1000000, 1400000, 5),
+('Elektronik', 'HP OPPO Android', 'hp_oppo.jpg', 1800000, 2300000, 5);
+```
