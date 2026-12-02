@@ -182,3 +182,36 @@ $id = $_GET['id'];
 $sql = "SELECT * FROM data_barang WHERE id_barang = '{$id}'";
 $data = mysqli_fetch_array($result);
 ```
+Tahap 2 - Simpan perubahan:
+Setelah user klik Simpan, data baru dikirim lewat $_POST dan disimpan dengan query UPDATE.
+
+```php
+$sql = 'UPDATE data_barang SET ';
+$sql .= "nama = '{$nama}', kategori = '{$kategori}', ";
+$sql .= "harga_jual = '{$harga_jual}', harga_beli = '{$harga_beli}', stok = '{$stok}' ";
+if (!empty($gambar)) $sql .= ", gambar = '{$gambar}' ";
+$sql .= "WHERE id_barang = '{$id}'";
+```
+
+## Langkah 8: Menghapus Data (DELETE) - hapus.php
+```php
+<?php
+include_once 'koneksi.php';
+$id = $_GET['id'];
+$sql = "DELETE FROM data_barang WHERE id_barang = '{$id}'";
+$result = mysqli_query($conn, $sql);
+header('location: index.php');
+?>
+```
+
+## Kesimpulan
+Dari praktikum ini saya belajar:
+1. **Database**: Bagaimana membuat database, tabel, dan relasi field di MySQL melalui phpMyAdmin.
+2. **Koneksi**: PHP tidak bisa langsung membaca database. Harus disambungkan dulu lewat mysqli_connect() di file koneksi.php.
+3. **CRUD**: 4 operasi dasar aplikasi web sudah berhasil dibuat:
+   - SELECT untuk menampilkan (Read),
+   - INSERT untuk menambah (Create),
+   - UPDATE untuk mengubah (Update)
+   - DELETE untuk menghapus (Delete)
+4. **Upload File**: Gambar tidak disimpan di dalam database, yang disimpan hanya nama filenya. File aslinya disimpan di folder gambar/.
+5. **GET vs POST**: $_GET digunakan untuk mengirim ID lewat URL (misal ubah.php?id=1), sedangkan $_POST digunakan untuk mengirim data form agar tidak terlihat di URL dan lebih aman.
