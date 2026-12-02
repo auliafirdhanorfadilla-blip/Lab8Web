@@ -20,16 +20,21 @@
 - VS Code
 
 ## Struktur Folder
+```text
 Lab8Web/
-├── koneksi.php      # Koneksi ke database
-├── index.php        # Menampilkan data (Read)
-├── tambah.php       # Menambah data (Create)
-├── ubah.php         # Mengubah data (Update)
-├── hapus.php        # Menghapus data (Delete)
-├── style.css        # Tampilan
-├── gambar/          # Folder upload gambar barang
-└── README.md        # File ini
-
+│
+├── gambar/            # Tempat menyimpan file gambar hasil upload
+│   ├── hp_samsung.jpg
+│   ├── hp_xiaomi.jpg
+│   └── hp_oppo.jpg
+│
+├── koneksi.php        # 1x dibuat, dipakai semua file. Isinya koneksi ke database.
+├── index.php          # Halaman utama. Menampilkan semua data (READ)
+├── tambah.php         # Form + proses tambah barang (CREATE)
+├── ubah.php           # Form + proses ubah barang (UPDATE)
+├── hapus.php          # Proses hapus barang, tanpa tampilan (DELETE)
+├── style.css          # Semua tampilan / CSS terpusat di sini
+└── README.md          # Penjelasan proyek ini
 ## Cara Menjalankan
 
 1. Jalankan **XAMPP Control Panel**, Start `Apache` dan `MySQL`.
@@ -58,7 +63,6 @@ CREATE DATABASE latihan1;
 
 Kemudian buat tabel data_barang:
 
-sql
 CREATE TABLE data_barang (
   id_barang int(10) auto_increment Primary Key,
   kategori varchar(30),
@@ -68,3 +72,5 @@ CREATE TABLE data_barang (
   harga_jual decimal(10,0),
   stok int(4)
 );
+
+
