@@ -76,7 +76,7 @@ CREATE TABLE data_barang (
 );
 ```
 
-### Penjelasan Struktur Tabel
+**Penjelasan Struktur Tabel**
 - id_Barang — ID unik tiap barang. Terisi otomatis (1, 2, 3...). Dipakai untuk Ubah & Hapus.
 - Kategori — Kelompok barang. Contoh: Elektronik, Komputer, Handphone.
 - Nama — Nama barang. Contoh: HP Samsung Android.
@@ -122,3 +122,63 @@ if ($conn == false) {
 - mysqli_connect() = fungsi PHP untuk menyambung ke MySQL.
 - Jika koneksi gagal, program berhenti (die()).
 - Jika ingin tes, uncomment baris echo "Koneksi berhasil";, maka di browser akan muncul tulisan "Koneksi berhasil".
+
+## Langkah 5: Menampilkan Data (READ) - index.php
+--> File ini menampilkan semua data dari database ke dalam bentuk tabel HTML.
+--> Alur kerjanya:include("koneksi.php") -> sambung ke database
+--> Jalankan query SELECT * FROM data_barang
+--> mysqli_fetch_array() -> ambil data baris per baris
+--> Tampilkan dalam <table> dengan while loop
+
+```php
+<?php
+include("koneksi.php");
+$sql = 'SELECT * FROM data_barang';
+$result = mysqli_query($conn, $sql);
+?>
+<!-- ... HTML Tabel ... -->
+<?php while($row = mysqli_fetch_array($result)): ?>
+<tr>
+  <td><img src="gambar/<?= $row['gambar']; ?>" width="80"></td>
+  <td><?= $row['nama']; ?></td>
+  <td><?= $row['kategori']; ?></td>
+  <td><?= $row['harga_jual']; ?></td>
+  <td><?= $row['harga_beli']; ?></td>
+  <td><?= $row['stok']; ?></td>
+  <td>
+    <a href="ubah.php?id=<?= $row['id_barang']; ?>">Ubah</a> |
+    <a href="hapus.php?id=<?= $row['id_barang']; ?>">Hapus</a>
+  </td>
+</tr>
+<?php endwhile; ?>
+```
+
+**Penjelasan**
+--> Tombol Ubah dan Hapus membawa id_barang, contoh: ubah.php?id=1. Tanpa ID ini, PHP tidak tahu barang mana yang mau diubah, dan akan muncul error Undefined array key "id".
+--> Kolom Gambar menampilkan file gambar, bukan tulisan. File gambar diambil dari folder gambar/.
+
+## Langkah 6: Menambah Data (CREATE) - tambah.php
+Alur kerja
+1. User isi form (nama, kategori, harga, stok, upload gambar)
+2. Form dikirim dengan method="post" dan enctype="multipart/form-data" (wajib untuk upload file)
+3. PHP menangkap data lewat $_POST dan file lewat $_FILES
+4. File gambar dipindah dari folder sementara ke folder gambar/ dengan move_uploaded_file()
+5. Data disimpan ke database dengan query INSERT INTO
+6. Setelah berhasil, user diarahkan kembali ke index.php dengan header('location: index.php')
+
+```php
+$sql = 'INSERT INTO data_barang (nama, kategori, harga_jual, harga_beli, stok, gambar) ';
+$sql .= "VALUE ('{$nama}', '{$kategori}', '{$harga_jual}', '{$harga_beli}', '{$stok}', '{$gambar}')";
+$result = mysqli_query($conn, $sql);
+```
+
+## Langkah 7: Mengubah Data (UPDATE) - ubah.php
+Tahap 1 - Ambil data lama:
+Ketika user klik Ubah di index.php, id dikirim lewat URL ($_GET['id']). 
+PHP mengambil data lama itu dan menampilkannya di form agar user tidak perlu ketik ulang.
+
+```php
+$id = $_GET['id'];
+$sql = "SELECT * FROM data_barang WHERE id_barang = '{$id}'";
+$data = mysqli_fetch_array($result);
+```
