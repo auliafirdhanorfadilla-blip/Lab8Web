@@ -94,3 +94,31 @@ VALUES
 ('Elektronik', 'HP Xiaomi Android', 'hp_xiaomi.jpg', 1000000, 1400000, 5),
 ('Elektronik', 'HP OPPO Android', 'hp_oppo.jpg', 1800000, 2300000, 5);
 ```
+**Hasilnya**: 3 data berhasil masuk ke tabel data_barang.Data Awal
+
+## Langkah 4: Membuat File Koneksi - koneksi.php
+File ini adalah jembatan antara PHP dan MySQL. Semua file lain (index.php, tambah.php, dll) akan memanggil file ini.
+
+```php
+php<?php
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db   = "latihan1";
+
+$conn = mysqli_connect($host, $user, $pass, $db);
+if ($conn == false) {
+  echo "Koneksi ke server gagal.";
+  die();
+}
+// else echo "Koneksi berhasil";
+?>
+```
+
+**Penjelasan :**
+- localhost = server database ada di komputer sendiri.
+- root = username default XAMPP.
+- "" = password default XAMPP (kosong).
+- mysqli_connect() = fungsi PHP untuk menyambung ke MySQL.
+- Jika koneksi gagal, program berhenti (die()).
+- Jika ingin tes, uncomment baris echo "Koneksi berhasil";, maka di browser akan muncul tulisan "Koneksi berhasil".
